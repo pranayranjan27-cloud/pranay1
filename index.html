@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>Lotus — Generative Art</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" defer></script>
+  <script src="sketch.js" defer></script>
+</head>
+<body>
+  <main class="scene">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✳</span><span>LOTUS / GENERATIVE STUDY</span></div>
+      <div class="status"><span class="live-dot"></span> LIVE RENDER</div>
+    </header>
+
+    <section class="workspace" aria-label="Generative art workspace">
+      <aside class="code-panel">
+        <div class="panel-heading">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span>lotus.js</span><span class="file-tag">JS</span>
+        </div>
+        <div class="code-wrap">
+          <div class="line-numbers" aria-hidden="true">01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28</div>
+          <pre class="code"><span class="comment">// A flower, made of mathematics</span>
+<span class="kw">function</span> <span class="fn">drawLotus</span>() {
+  <span class="fn">background</span>(<span class="num">12</span>, <span class="num">16</span>, <span class="num">29</span>);
+
+  <span class="comment">// Layer the petals from back to front</span>
+  <span class="kw">for</span> (<span class="kw">let</span> layer = <span class="num">0</span>; layer &lt; <span class="num">4</span>; layer++) {
+    <span class="kw">let</span> petals = <span class="num">9</span> + layer * <span class="num">2</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> i = <span class="num">0</span>; i &lt; petals; i++) {
+      <span class="kw">let</span> angle = TWO_PI * i / petals;
+      <span class="fn">push</span>();
+      <span class="fn">rotate</span>(angle);
+      <span class="fn">petal</span>(layer, i);
+      <span class="fn">pop</span>();
+    }
+  }
+
+  <span class="comment">// Give the pond a little life</span>
+  <span class="fn">drawLilyPads</span>();
+  <span class="fn">addGlow</span>();
+}
+
+<span class="kw">function</span> <span class="fn">petal</span>(layer, index) {
+  <span class="kw">let</span> hue = <span class="fn">map</span>(layer, <span class="num">0</span>, <span class="num">3</span>, <span class="num">340</span>, <span class="num">292</span>);
+  <span class="fn">fill</span>(hue, <span class="num">78</span>, <span class="num">96</span>);
+  <span class="fn">ellipse</span>(<span class="num">0</span>, -<span class="num">48</span>, <span class="num">38</span>, <span class="num">112</span>);
+}</pre>
+        </div>
+        <div class="code-footer"><span><b></b> p5.js</span><span>28 lines</span></div>
+      </aside>
+
+      <section class="art-panel">
+        <div class="art-heading"><span>OUTPUT / 001</span><span class="rendering"><i></i> drawing in real time</span></div>
+        <div id="canvas-holder" class="canvas-holder" aria-label="Animated generative lotus artwork"></div>
+        <div class="art-caption"><span>LOTUS IN BLOOM</span><span>GEN 001 · <span id="progress">00</span>%</span></div>
+      </section>
+    </section>
+
+    <footer class="bottom">
+      <div><span class="foot-dot"></span> <span id="message">Building petals from simple curves</span></div>
+      <div class="controls"><button id="replay" type="button">↻ <span>REPLAY</span></button><span class="foot-sep"></span><span>SPACE TO PAUSE</span></div>
+    </footer>
+  </main>
+  <script>
+    // Small UI camera move: the artwork takes focus after the drawing finishes.
+    window.addEventListener("load", () => {
+      const scene = document.querySelector(".scene");
+      const holder = document.getElementById("canvas-holder");
+      const replay = document.getElementById("replay");
+      replay.addEventListener("click", () => {
+        scene.classList.remove("focus-art");
+        if (window.restartLotus) window.restartLotus();
+      });
+      window.addEventListener("lotus-complete", () => {
+        scene.classList.add("focus-art");
+        document.getElementById("message").textContent = "A little algorithm, a flower in bloom";
+      });
+    });
+  </script>
+</body>
+</html>
